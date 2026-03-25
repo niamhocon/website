@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INMOJO – Mojo Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper archive-page">
+
+    <header class="page-header">
+      <h1 class="brand">INMOJO</h1>
+      <p class="subtitle"><strong>MOJO</strong> ARCHIVE</p>
+    </header>
+
+    <main class="archive-list">
+
+      <!-- Upper Back -->
+      <div class="archive-section">
+        <div class="section-toggle" onclick="toggleSection(this)" aria-expanded="false">
+          <div class="section-row top-row">UPPER BACK</div>
+          <div class="section-row sub-row">
+            <span class="arrow" aria-hidden="true"></span>
+            POSTERIOR TRAPEZIUS
+          </div>
+        </div>
+        <div class="section-expand" id="expand-upper-back">
+          <img
+            class="archive-pose-img"
+            src="https://www.figma.com/api/mcp/asset/1a2fbc4b-489d-458d-9017-9ffdaced6f6e"
+            alt="Rabbit Pose"
+          >
+          <div class="archive-pose-info">
+            <p class="pose-name">RABBIT POSE</p>
+            <p class="pose-desc">FROM CHILDS POSE REACH BACK FOR OUTER ANKLES PLACE TOP OF HEAD DOWN IN FRONT OF KNEES AND LIFT HIPS UP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shoulders -->
+      <div class="archive-section">
+        <div class="section-toggle" onclick="toggleSection(this)" aria-expanded="false">
+          <div class="section-row top-row">SHOULDERS</div>
+          <div class="section-row sub-row">
+            <span class="arrow" aria-hidden="true"></span>
+            ANTERIOR TRAPEZIUS
+          </div>
+        </div>
+        <div class="section-expand" id="expand-shoulders">
+          <img
+            class="archive-pose-img"
+            src="https://www.figma.com/api/mcp/asset/77e3e366-0fb1-48ef-ac41-0cd24ea6903c"
+            alt="Puppy Pose"
+          >
+          <div class="archive-pose-info">
+            <p class="pose-name">PUPPY POSE</p>
+            <p class="pose-desc">FROM HANDS AND KNEES WALK HANDS FORWARD LET CHEST MELT DOWN</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hips -->
+      <div class="archive-section">
+        <div class="section-toggle" onclick="toggleSection(this)" aria-expanded="false">
+          <div class="section-row top-row">HIPS</div>
+          <div class="section-row sub-row">
+            <span class="arrow" aria-hidden="true"></span>
+            ILIACUS
+          </div>
+        </div>
+        <div class="section-expand" id="expand-hips">
+          <img
+            class="archive-pose-img"
+            src="https://www.figma.com/api/mcp/asset/623e4337-8d05-4029-8c57-599d36e88d2d"
+            alt="Cobra Pose"
+          >
+          <div class="archive-pose-info">
+            <p class="pose-name">COBRA POSE</p>
+            <p class="pose-desc">FROM HANDS AND KNEES WALK HANDS FORWARD LOWER DOWN TO BELLY HANDS UNDER SHOULDERS PRESS CHEST UP</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html"  class="nav-btn">HOME</a>
+      <a href="mojo.html"   class="nav-btn">MOJO</a>
+      <a href="archive.html" class="nav-btn">ARCHIVE</a>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleSection(toggle) {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      const arrow = toggle.querySelector('.arrow');
+      const expand = toggle.parentElement.querySelector('.section-expand');
+
+      toggle.setAttribute('aria-expanded', !isOpen);
+      arrow.classList.toggle('open', !isOpen);
+      expand.classList.toggle('open', !isOpen);
+    }
+  </script>
+</body>
+</html>

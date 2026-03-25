@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INMOJO – Get In Your Mojo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper mojo-page">
+
+    <header class="page-header">
+      <h1 class="brand">INMOJO</h1>
+      <p class="subtitle"><strong>GET IN</strong> YOUR <strong>MOJO</strong></p>
+    </header>
+
+    <main>
+
+      <!-- Section 1: Upper Back -->
+      <div class="section-label">
+        <span class="lbl-bold">UPPER BACK,&nbsp;</span><span class="lbl-reg">POSTERIOR TRAPEZIUS</span>
+      </div>
+      <div class="pose-card">
+        <img
+          class="pose-img"
+          src="https://www.figma.com/api/mcp/asset/1a2fbc4b-489d-458d-9017-9ffdaced6f6e"
+          alt="Rabbit Pose"
+        >
+        <div class="pose-info">
+          <p class="pose-name">RABBIT POSE</p>
+          <p class="pose-desc">FROM CHILDS POSE REACH BACK FOR OUTER ANKLES PLACE TOP OF HEAD DOWN IN FRONT OF KNEES AND LIFT HIPS UP</p>
+          <button class="save-btn" data-key="rabbit" onclick="toggleSave(this)">SAVE</button>
+        </div>
+      </div>
+
+      <!-- Section 2: Shoulder -->
+      <div class="section-label">
+        <span class="lbl-bold">SHOULDER,&nbsp;</span><span class="lbl-reg">ANTERIOR TRAPEZIUS</span>
+      </div>
+      <div class="pose-card">
+        <img
+          class="pose-img"
+          src="https://www.figma.com/api/mcp/asset/77e3e366-0fb1-48ef-ac41-0cd24ea6903c"
+          alt="Puppy Pose"
+        >
+        <div class="pose-info">
+          <p class="pose-name">PUPPY POSE</p>
+          <p class="pose-desc">FROM HANDS AND KNEES WALK HANDS FORWARD LET CHEST MELT DOWN</p>
+          <button class="save-btn" data-key="puppy" onclick="toggleSave(this)">SAVE</button>
+        </div>
+      </div>
+
+      <!-- Section 3: Hip -->
+      <div class="section-label">
+        <span class="lbl-bold">HIP,&nbsp;</span><span class="lbl-reg">ILIACUS</span>
+      </div>
+      <div class="pose-card">
+        <img
+          class="pose-img"
+          src="https://www.figma.com/api/mcp/asset/623e4337-8d05-4029-8c57-599d36e88d2d"
+          alt="Cobra Pose"
+        >
+        <div class="pose-info">
+          <p class="pose-name">COBRA POSE</p>
+          <p class="pose-desc">FROM HANDS AND KNEES WALK HANDS FORWARD LOWER DOWN TO BELLY HANDS UNDER SHOULDERS PRESS CHEST UP</p>
+          <button class="save-btn" data-key="cobra" onclick="toggleSave(this)">SAVE</button>
+        </div>
+      </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-btn">HOME</a>
+      <a href="mojo.html"  class="nav-btn">MOJO</a>
+      <a href="archive.html" class="nav-btn">ARCHIVE</a>
+    </nav>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'inmojo_saved';
+
+    function getSaved() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function setSaved(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function toggleSave(btn) {
+      const key = btn.dataset.key;
+      const saved = getSaved();
+      if (saved[key]) {
+        delete saved[key];
+        btn.textContent = 'SAVE';
+        btn.classList.remove('saved');
+      } else {
+        saved[key] = true;
+        btn.textContent = 'SAVED';
+        btn.classList.add('saved');
+      }
+      setSaved(saved);
+    }
+
+    // Restore saved state on load
+    (function () {
+      const saved = getSaved();
+      document.querySelectorAll('.save-btn').forEach(btn => {
+        if (saved[btn.dataset.key]) {
+          btn.textContent = 'SAVED';
+          btn.classList.add('saved');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
